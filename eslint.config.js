@@ -15,7 +15,7 @@ export default [
         },
     },
     {
-        files: ['tests/Browser/fixtures/**/*.js'],
+        files: ['tests/Browser/assets/**/*.js'],
         languageOptions: {
             ecmaVersion: 2019,
             sourceType: 'script',
