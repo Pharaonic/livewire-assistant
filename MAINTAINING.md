@@ -25,6 +25,7 @@ None. The PHP side is Laravel glue only; the runtime is JavaScript.
 ## Public API invariants
 
 - Blade directive `@livewireAssistantScripts` and its `nonce` option.
+- Translation namespace `assistant` with the `exceptions` keys, published to `lang_path('vendor/assistant')` under the `pharaonic`, `livewire-assistant`, `pharaonic-translations`, and `assistant-translations` tags.
 - Route `GET /pharaonic/livewire-assistant/assistant.js`, named `pharaonic.livewire-assistant.script`.
 - `window.Pharaonic.assistant` (`register`, `start`, `scan`, `destroy`) and the same named ESM exports.
 - The integration definition, context, and component bridge contracts in `docs/sections/`.

@@ -15,7 +15,7 @@ Install the package with Composer and load its runtime once per page.
 composer require pharaonic/livewire-assistant
 ```
 
-Laravel discovers `Pharaonic\Livewire\Assistant\AssistantServiceProvider` automatically. There is nothing to publish and no configuration file.
+Laravel discovers `Pharaonic\Livewire\Assistant\AssistantServiceProvider` automatically. There is no configuration file, and nothing needs publishing.
 
 :::warning Composer and unmaintained Laravel versions
 Livewire 3.8.3 and later, Laravel 12, and Laravel 13 have no known advisories. Every Laravel 10 and 11 release has security advisories that no release in its major fixes. Adding this package to an existing application works, because Composer leaves locked packages alone. When you later install or update Laravel 10 or 11, recent Composer versions refuse to resolve it.
@@ -91,6 +91,16 @@ To load the script without the directive, use the route name:
 ```
 
 Without an `id`, the browser revalidates on every load. Prefer the directive.
+
+### Translations
+
+The error messages of `@livewireAssistantScripts` are translated through Laravel, in English and Arabic, under the `assistant` namespace (`assistant::exceptions.*`). They follow the application locale. To change them, publish the files and edit the copies in `vendor/assistant` inside your application's language directory (`lang_path()`):
+
+```bash title="Terminal" no-line-numbers
+php artisan vendor:publish --tag=assistant-translations
+```
+
+The `pharaonic`, `livewire-assistant`, and `pharaonic-translations` tags publish the same files.
 
 ### ES Module
 
