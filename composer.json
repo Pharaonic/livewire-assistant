@@ -20,6 +20,7 @@
     "illuminate/http": "^7.30 || ^8.75 || ^9.0 || ^10.0",
     "illuminate/routing": "^7.30 || ^8.75 || ^9.0 || ^10.0",
     "illuminate/support": "^7.30 || ^8.75 || ^9.0 || ^10.0",
+    "illuminate/translation": "^7.30 || ^8.75 || ^9.0 || ^10.0",
     "illuminate/view": "^7.30 || ^8.75 || ^9.0 || ^10.0",
     "livewire/livewire": "^2.12.7"
   },
