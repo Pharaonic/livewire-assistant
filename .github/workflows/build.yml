@@ -20,12 +20,121 @@ permissions:
 
 # The 1.x line follows Livewire 1, which only installs on PHP 7. Its matrix is
 # therefore fixed here instead of being read from a ">=8.A <8.B" constraint.
+# Validation, analysis, and the audit run on PHP 7.4 with Laravel 8 and the
+# highest dependencies; Pint cannot install on PHP 7.4 and runs on PHP 8.1.
 jobs:
-  php:
-    name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }} - ${{ matrix.os }} - ${{ matrix.dependencies }}
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "7.4"
+          extensions: fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^8.75 --with orchestra/testbench:^6.25"
+
+      - name: Validate
+        run: composer validate --strict
+
+  style:
+    name: Pint
+    needs:
+      - validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.1"
+          coverage: none
+          tools: composer:v2
+
+      - name: Install Pint
+        run: composer --working-dir=tools/pint update --no-interaction --no-progress
+
+      - name: Style
+        run: composer format:check
+
+  javascript:
+    name: JavaScript
+    needs:
+      - style
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      # dist/ is committed so Composer users need no Node build; it must match the sources.
+      - name: Verify the committed build
+        run: npm run build:check
+
+  analyse:
+    name: PHPStan
+    needs:
+      - style
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "7.4"
+          extensions: fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^8.75 --with orchestra/testbench:^6.25"
+
+      - name: Analyse
+        run: composer analyse
+
+  tests:
+    name: Tests - PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }} - ${{ matrix.os }} - ${{ matrix.dependencies }}
+    needs:
+      - analyse
+      - javascript
 
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         php:
           - "7.4"
@@ -51,7 +160,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           extensions: fileinfo, pdo_sqlite, sqlite3
@@ -59,24 +168,17 @@ jobs:
           tools: composer:v2
 
       - name: Install dependencies
-        uses: ramsey/composer-install@v4
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         with:
           dependency-versions: ${{ matrix.dependencies }}
           composer-options: ${{ matrix.constraints }}
 
-      # The audit is judged with the highest dependencies; lowest installs are old by definition.
-      - name: Check
-        if: matrix.os == 'ubuntu-latest' && matrix.laravel == '8' && matrix.dependencies == 'highest'
-        run: composer check
-
-      - name: Analyse
-        if: ${{ !(matrix.os == 'ubuntu-latest' && matrix.laravel == '8' && matrix.dependencies == 'highest') }}
-        run: composer analyse
-
       - name: Run tests
-        if: ${{ !(matrix.os == 'ubuntu-latest' && matrix.laravel == '8' && matrix.dependencies == 'highest') }}
         run: composer test
 
+      # Real Livewire 1 components, real browsers. The JavaScript does not change
+      # with the OS, so the browser suite runs on Ubuntu inside the same matrix,
+      # where fail-fast cancels it together with the PHP tests.
       - name: Setup Node
         if: matrix.os == 'ubuntu-latest'
         uses: actions/setup-node@v7
@@ -90,7 +192,6 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium firefox webkit
 
-      # Real Livewire 1 components, real browsers.
       - name: Run browser tests
         if: matrix.os == 'ubuntu-latest'
         env:
@@ -106,9 +207,11 @@ jobs:
           path: test-results/
           retention-days: 7
 
-  # Pint cannot install on PHP 7.4; it formats the same sources from PHP 8.1.
-  format:
-    name: Pint
+  # The audit is judged with the highest dependencies; lowest installs are old by definition.
+  security:
+    name: Security audit
+    needs:
+      - tests
     runs-on: ubuntu-latest
 
     steps:
@@ -116,41 +219,76 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: "8.1"
+          php-version: "7.4"
+          extensions: fileinfo, pdo_sqlite, sqlite3
           coverage: none
           tools: composer:v2
 
-      - name: Install Pint
-        run: composer --working-dir=tools/pint update --no-interaction --no-progress
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^8.75 --with orchestra/testbench:^6.25"
 
-      - name: Check formatting
-        run: composer format:check
+      - name: Security audit
+        run: composer security
 
-  javascript:
-    name: JavaScript
+  archive:
+    name: Archive
+    needs:
+      - security
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node
-        uses: actions/setup-node@v7
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          node-version-file: .nvmrc
-          cache: npm
+          php-version: "7.4"
+          coverage: none
+          tools: composer:v2
 
       - name: Install dependencies
-        run: npm ci
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^8.75 --with orchestra/testbench:^6.25"
 
-      - name: Lint
-        run: npm run lint
+      - name: Verify Composer archive
+        shell: bash
+        run: |
+          mkdir -p /tmp/pharaonic-ci-archive
+          composer archive --format=zip --dir=/tmp/pharaonic-ci-archive --file=package
+          unzip -t /tmp/pharaonic-ci-archive/package.zip
 
-      - name: Unit tests
-        run: npm test
+  quality:
+    name: Quality gate
+    if: ${{ always() }}
+    needs:
+      - validate
+      - style
+      - javascript
+      - analyse
+      - tests
+      - security
+      - archive
+    runs-on: ubuntu-latest
 
-      # dist/ is committed so Composer users need no Node build; it must match the sources.
-      - name: Verify the committed build
-        run: npm run build:check
+    steps:
+      - name: Require every stage to succeed
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY_CHECK'
+          import json, os, sys
+          results = json.loads(os.environ['NEEDS_JSON'])
+          failed = {name: job['result'] for name, job in results.items() if job['result'] != 'success'}
+          if failed:
+              print('Required stages did not succeed:', failed)
+              sys.exit(1)
+          print('Every required stage succeeded.')
+          PY_CHECK
