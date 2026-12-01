@@ -54,7 +54,7 @@ php8.1 composer update --with laravel/framework:^10.0 --with orchestra/testbench
 
 ## Branch notes
 
-The repository started with the 1.x line (Livewire 1); 2.x follows Livewire 2. Livewire 3 and 4 lines are planned, each with its own `resources/js/livewire.js`.
+The repository started with the 1.x line (Livewire 1); 2.x follows Livewire 2, 3.x Livewire 3, and 4.x Livewire 4, each with its own `resources/js/livewire.js`.
 
 ## Documentation
 
