@@ -42,7 +42,7 @@ body:
     id: php-version
     attributes:
       label: PHP version
-      placeholder: "e.g. 8.1.34"
+      placeholder: "e.g. 7.4.33"
     validations:
       required: true
 

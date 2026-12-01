@@ -55,3 +55,5 @@ Available as `window.Pharaonic.assistant` and as named exports of `dist/livewire
 | `@livewireAssistantScripts` / `@livewireAssistantScripts(['nonce' => $nonce])` | Renders the runtime script once per page |
 | `pharaonic.livewire-assistant.script` | Route name of `GET /pharaonic/livewire-assistant/assistant.js` |
 | `Pharaonic\Livewire\Assistant\AssistantServiceProvider` | Auto-discovered service provider |
+| `assistant::exceptions.*` | Translated error messages (English, Arabic) |
+| `assistant-translations` | Publish tag for the translations (also `pharaonic`, `livewire-assistant`, `pharaonic-translations`) |

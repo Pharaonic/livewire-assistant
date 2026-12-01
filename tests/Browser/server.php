@@ -20,7 +20,7 @@ $static = [
     '/static/select2.js' => $root.'/node_modules/select2/dist/js/select2.min.js',
     '/static/select2.css' => $root.'/node_modules/select2/dist/css/select2.min.css',
     '/static/turbolinks.js' => $root.'/node_modules/turbolinks/dist/turbolinks.js',
-    '/static/integrations.js' => __DIR__.'/fixtures/integrations.js',
+    '/static/integrations.js' => __DIR__.'/assets/integrations.js',
     '/static/livewire-assistant.esm.js' => $root.'/dist/livewire-assistant.esm.js',
 ];
 
