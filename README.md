@@ -13,7 +13,6 @@
 </p>
 
 <h3 align="center">Bind JavaScript widgets such as Select2 to Livewire components.</h3>
-<h5 align="center">Discovery, component ownership, a component bridge, and the mount, update, and cleanup lifecycle.</h5>
 <br>
 
 ## Installation
@@ -62,11 +61,11 @@ Load this script after `@livewireAssistantScripts`, or register through `window.
 
 ## Documentation
 
-Read the full [Livewire Assistant documentation](https://pharaonic.dev/packages/livewire/assistant) for installation, writing integrations, the component bridge, and examples.
+Full documentation: [Livewire Assistant Documentation](https://pharaonic.dev/packages/livewire/assistant).
 
 ## Support & Security
 
-See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).
+See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
