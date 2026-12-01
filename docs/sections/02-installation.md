@@ -71,6 +71,17 @@ It serves `dist/livewire-assistant.js` from the installed package. The `id` quer
 - a request whose `id` matches the installed build is cached for a year (`immutable`);
 - any other request is served with `no-cache`.
 
+```http no-copy
+GET /pharaonic/livewire-assistant/assistant.js?id=3f9a1c2b7d4e5f60 HTTP/1.1
+
+HTTP/1.1 200 OK
+Content-Type: application/javascript; charset=utf-8
+Cache-Control: immutable, max-age=31536000, public
+X-Content-Type-Options: nosniff
+```
+
+A missing or outdated `id` gets the same `200` response with `Cache-Control: no-cache, public`. The route sets no cookies and needs no headers, authentication, or body.
+
 Your web server must pass this URL to Laravel, the same way it passes Livewire's own `/livewire/livewire.js`. A rule that serves every `.js` URL from `public/` and returns 404 otherwise breaks both.
 
 After `composer update`, the hash changes, so browsers fetch the new runtime on the next page load. There is no asset to publish, and nothing can go stale. The route works with `php artisan route:cache`.
