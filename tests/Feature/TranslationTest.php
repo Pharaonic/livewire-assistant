@@ -6,11 +6,14 @@ use Illuminate\Support\ServiceProvider;
 use Pharaonic\Livewire\Assistant\AssistantServiceProvider;
 use Pharaonic\Livewire\Assistant\Script;
 
+/**
+ * The published translation path, resolved exactly as the service provider resolves it.
+ */
 function vendorLangPath(string $path = ''): string
 {
-    $root = function_exists('lang_path') ? lang_path() : app()->resourcePath('lang');
+    $relative = rtrim('vendor/assistant/'.$path, '/');
 
-    return rtrim($root.'/vendor/assistant/'.$path, '/');
+    return function_exists('lang_path') ? lang_path($relative) : app()->resourcePath('lang/'.$relative);
 }
 
 it('reports invalid options in English by default', function () {
