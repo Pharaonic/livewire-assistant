@@ -5,7 +5,7 @@
   <a href="https://laravel.com" target="_blank"><img src="https://img.shields.io/static/v1?label=Laravel&message=10.x%20|%2011.x%20|%2012.x%20|%2013.x&color=F05340&style=flat-square" alt="Laravel Version : 10.x | 11.x | 12.x | 13.x"></a>
   <a href="https://laravel-livewire.com" target="_blank"><img src="https://img.shields.io/static/v1?label=Livewire&message=4.x&color=fb70a9&style=flat-square" alt="Livewire Version : 4.x"></a>
   <img src="https://img.shields.io/static/v1?label=License&message=MIT&color=brightgreen&style=flat-square" alt="License">
-  <img src="https://github.com/Pharaonic/livewire-assistant/actions/workflows/build.yml/badge.svg?branch=4.x" alt="Build">
+  <img src="https://github.com/Pharaonic/livewire-assistant/actions/workflows/build.yml/badge.svg?branch=develop" alt="Build">
   <br>
   <a href="https://packagist.org/packages/Pharaonic/livewire-assistant" target="_blank"><img src="https://img.shields.io/static/v1?label=Packagist&message=pharaonic/livewire-assistant&color=blue&logo=packagist&logoColor=white" alt="Source"></a>
   <a href="https://packagist.org/packages/pharaonic/livewire-assistant" target="_blank"><img src="https://poser.pugx.org/pharaonic/livewire-assistant/v" alt="Packagist Version"></a>
