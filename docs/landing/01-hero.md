@@ -9,6 +9,8 @@ badges:
     color: purple
   - label: "{package.downloadsShort}+ downloads"
     color: blue
+  - label: AI Ready · Laravel Boost
+    color: violet
 eyebrow: "{package.name}"
 title: JavaScript widgets
 highlight: that know their component
@@ -27,4 +29,4 @@ labels:
   copied: Copied!
 ---
 
-Livewire Assistant finds every element you mark with `data-pharaonic`, binds it to the Livewire component that owns it, and runs your integration's mount, update, and cleanup at the right moments, so widgets like Select2 stay in sync with your component without leaks or loops.
+Livewire Assistant finds every element you mark with `data-pharaonic`, binds it to the Livewire component that owns it, and runs your integration's mount, update, and cleanup at the right moments, so widgets like Select2 stay in sync with your component without leaks or loops. It is AI ready: `php artisan boost:install` teaches your coding agent the whole package through Laravel Boost.
