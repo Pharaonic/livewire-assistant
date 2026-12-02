@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 2.0.2 - Unreleased
+
+### Added
+
+- Laravel Boost resources: a guideline loaded in every session and a `livewire-assistant-development` skill. Boost 1.8 installs on Laravel 10.49+ with PHP 8.1+, lists the package among its third-party guidelines, and reads the guideline; it does not read package skills.
+
 ## 2.0.1 - 2026-12-02
 
 ### Added
