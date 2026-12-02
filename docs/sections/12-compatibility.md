@@ -9,7 +9,7 @@ Every combination below installs with Composer and passes PHPStan and the PHP su
 | 2.x | 2.12.7+ | 9 | 8.0, 8.1, 8.2 | Chromium, Firefox |
 | 2.x | 2.12.7+ | 10 | 8.1, 8.2, 8.3 | Chromium, Firefox |
 
-Tested boundaries: Laravel 7.30.3, 8.75.0, 9.0.0, and 10.0.0 with Livewire 2.12.7 (lowest), and Laravel 7.30.7, 8.83.29, 9.52.22, and 10.50.3 with Livewire 2.12.8 (highest).
+Tested boundaries: Laravel 7.30.3, 8.75.0, 9.0.0, and 10.0.0 with Livewire 2.12.7 (lowest), and Laravel 7.30.7, 8.83.29, 9.52.24, and 10.50.5 with Livewire 2.12.8 (highest).
 
 The 1.x line supports Livewire 1 on PHP 7.4; its documentation is the 1.x version of these docs.
 
