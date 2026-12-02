@@ -10,7 +10,7 @@ With Laravel Boost in your application, run:
 php artisan boost:install
 ```
 
-Boost finds the package's resources in `vendor/` and adds them for the agents you choose. After updating the package, refresh them with:
+Boost finds the package in `vendor/` and lists `pharaonic/livewire-assistant` among the third-party packages it offers. Select it, and Boost adds its resources for the agents you choose. After updating the package, refresh them with:
 
 ```bash title="Terminal" no-line-numbers
 php artisan boost:update
