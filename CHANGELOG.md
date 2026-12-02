@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 4.0.2 - Unreleased
+
+### Added
+
+- Laravel Boost resources: a guideline loaded in every session and a `livewire-assistant-development` skill. Boost 1.8 (Laravel 10.49+, PHP 8.1+) reads the guideline; Boost 2 (Laravel 11.45.3+, 12, 13, PHP 8.2+) reads the guideline and the skill.
+
 ## 4.0.1 - 2026-12-02
 
 ### Added
