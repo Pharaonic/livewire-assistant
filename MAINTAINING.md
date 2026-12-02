@@ -24,6 +24,7 @@ None. The PHP side is Laravel glue only; the runtime is JavaScript.
 ## Public API invariants
 
 - Blade directive `@livewireAssistantScripts` and its `nonce` option.
+- Translation namespace `assistant` with the `exceptions` keys, published to `lang_path('vendor/assistant')` (`resources/lang/vendor/assistant` before Laravel 9) under the `pharaonic`, `livewire-assistant`, `pharaonic-translations`, and `assistant-translations` tags.
 - Route `GET /pharaonic/livewire-assistant/assistant.js`, named `pharaonic.livewire-assistant.script`.
 - `window.Pharaonic.assistant` (`register`, `start`, `scan`, `destroy`) and the same named ESM exports.
 - The integration definition, context, and component bridge contracts in `docs/sections/`.
@@ -54,7 +55,7 @@ php8.1 composer update --with laravel/framework:^10.0 --with orchestra/testbench
 
 ## Branch notes
 
-The repository started with the 1.x line (Livewire 1); 2.x follows Livewire 2. Livewire 3 and 4 lines are planned, each with its own `resources/js/livewire.js`.
+The repository started with the 1.x line (Livewire 1); 2.x follows Livewire 2, 3.x Livewire 3, and 4.x Livewire 4, each with its own `resources/js/livewire.js`.
 
 ## Documentation
 

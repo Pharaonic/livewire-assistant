@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pharaonic\Livewire\Assistant;
 
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\URL;
 use InvalidArgumentException;
 
@@ -33,7 +34,7 @@ final class Script
             $hash = hash_file('sha256', self::path());
 
             if ($hash === false) {
-                throw new InvalidArgumentException('The Pharaonic Livewire Assistant runtime is missing: '.self::path());
+                throw new InvalidArgumentException(self::message('runtime_missing', ['path' => self::path()]));
             }
 
             self::$version = substr($hash, 0, 16);
@@ -65,18 +66,30 @@ final class Script
         $unknown = array_diff(array_keys($options), ['nonce']);
 
         if ($unknown !== []) {
-            throw new InvalidArgumentException('Unknown @livewireAssistantScripts option: '.implode(', ', $unknown).'. The only option is "nonce".');
+            throw new InvalidArgumentException(self::message('unknown_option', ['options' => implode(', ', $unknown)]));
         }
 
         $nonce = $options['nonce'] ?? null;
 
         if ($nonce !== null && ! is_string($nonce)) {
-            throw new InvalidArgumentException('The "nonce" option of @livewireAssistantScripts must be a string.');
+            throw new InvalidArgumentException(self::message('nonce_type'));
         }
 
         $src = URL::route(self::ROUTE, ['id' => self::version()]);
         $nonceAttribute = $nonce === null ? '' : ' nonce="'.e($nonce).'"';
 
         return '<script src="'.e($src).'" data-turbo-eval="false" data-turbolinks-eval="false"'.$nonceAttribute.'></script>';
+    }
+
+    /**
+     * Resolve a package message in the current locale, so applications can translate or override it.
+     *
+     * @param  array<string, string>  $replace
+     */
+    private static function message(string $key, array $replace = []): string
+    {
+        $message = Lang::get('assistant::exceptions.'.$key, $replace);
+
+        return is_string($message) ? $message : $key;
     }
 }
