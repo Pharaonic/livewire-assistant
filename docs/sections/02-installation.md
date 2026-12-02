@@ -15,7 +15,7 @@ Install the package with Composer and load its runtime once per page.
 composer require pharaonic/livewire-assistant
 ```
 
-Laravel discovers `Pharaonic\Livewire\Assistant\AssistantServiceProvider` automatically. There is nothing to publish and no configuration file.
+Laravel discovers `Pharaonic\Livewire\Assistant\AssistantServiceProvider` automatically. There is no configuration file, and nothing needs publishing.
 
 :::warning Composer and unmaintained Laravel versions
 Livewire 3.8.3 and later, Laravel 12, and Laravel 13 have no known advisories. Every Laravel 10 and 11 release has security advisories that no release in its major fixes. Adding this package to an existing application works, because Composer leaves locked packages alone. When you later install or update Laravel 10 or 11, recent Composer versions refuse to resolve it.
@@ -69,6 +69,17 @@ It serves `dist/livewire-assistant.js` from the installed package. The `id` quer
 - a request whose `id` matches the installed build is cached for a year (`immutable`);
 - any other request is served with `no-cache`.
 
+```http no-copy
+GET /pharaonic/livewire-assistant/assistant.js?id=3f9a1c2b7d4e5f60 HTTP/1.1
+
+HTTP/1.1 200 OK
+Content-Type: application/javascript; charset=utf-8
+Cache-Control: immutable, max-age=31536000, public
+X-Content-Type-Options: nosniff
+```
+
+A missing or outdated `id` gets the same `200` response with `Cache-Control: no-cache, public`. The route sets no cookies and needs no headers, authentication, or body.
+
 Your web server must pass this URL to Laravel, the same way it passes Livewire's own `/livewire/livewire.js`. A rule that serves every `.js` URL from `public/` and returns 404 otherwise breaks both.
 
 After `composer update`, the hash changes, so browsers fetch the new runtime on the next page load. There is no asset to publish, and nothing can go stale. The route works with `php artisan route:cache`.
@@ -80,6 +91,16 @@ To load the script without the directive, use the route name:
 ```
 
 Without an `id`, the browser revalidates on every load. Prefer the directive.
+
+### Translations
+
+The error messages of `@livewireAssistantScripts` are translated through Laravel, in English and Arabic, under the `assistant` namespace (`assistant::exceptions.*`). They follow the application locale. To change them, publish the files and edit the copies in `vendor/assistant` inside your application's language directory (`lang_path()`):
+
+```bash title="Terminal" no-line-numbers
+php artisan vendor:publish --tag=assistant-translations
+```
+
+The `pharaonic`, `livewire-assistant`, and `pharaonic-translations` tags publish the same files.
 
 ### ES Module
 

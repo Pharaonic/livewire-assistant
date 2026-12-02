@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## 3.0.1 - Unreleased
+
+### Added
+
+- English and Arabic translations for the error messages of `@livewireAssistantScripts`, in the `assistant` namespace, publishable with the `assistant-translations` tag. The English messages are unchanged.
+- An upgrade guide in the documentation.
+
+### Compatibility
+
+- Requires `illuminate/translation` directly; every Laravel application already includes it.
+
 ## 3.0.0 - 2026-10-22
 
 The first release of the 3.x line, for Livewire 3. The integration API, the component bridge, the attributes, and the error codes are the same as in 2.x.
