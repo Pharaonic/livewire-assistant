@@ -23,4 +23,7 @@ items:
   - icon: package
     title: No Node build
     text: "The runtime ships prebuilt and loads with `@livewireAssistantScripts`, or as an ES module."
+  - icon: bot
+    title: AI Ready
+    text: "Ships Laravel Boost resources: `php artisan boost:install` teaches your coding agent the markup, the lifecycle and the component bridge."
 ---

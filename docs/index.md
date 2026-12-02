@@ -19,13 +19,13 @@ breadcrumbs:
 card:
   topic: javascript
   icon: switch
-  tags: livewire javascript widgets select2 integration lifecycle bridge
+  tags: livewire javascript widgets select2 integration lifecycle bridge ai-ready laravel-boost
   description: A shared Blade and JavaScript foundation that binds JavaScript widgets such as Select2 to Livewire components, with correct ownership, two-way sync, and automatic cleanup.
 
 seo:
   title: "{package.fullName} - Bind JavaScript Widgets to Livewire"
   description: "{package.name} binds JavaScript widgets such as Select2 to Livewire components: discovery, ownership, two-way sync, and cleanup. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: livewire, livewire javascript, livewire select2, livewire widgets, wire:ignore, laravel livewire integration
+  keywords: livewire, livewire javascript, livewire select2, livewire widgets, wire:ignore, laravel livewire integration, laravel boost, ai ready
   author: Pharaonic
   images:
     - "{package.cover}"
