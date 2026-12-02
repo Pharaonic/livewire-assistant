@@ -9,7 +9,7 @@ Every combination below installs with Composer and passes PHPStan and the PHP su
 | 3.x | 3.8.3+ | 12 | 8.2, 8.3, 8.4, 8.5 | Chromium, Firefox |
 | 3.x | 3.8.3+ | 13 | 8.3, 8.4, 8.5 | Chromium, Firefox |
 
-Tested boundaries: Laravel 10.15.0, 11.44.2, 12.0.1, and 13.0.0 with Livewire 3.8.3 (lowest), and Laravel 10.50.3, 11.57.0, 12.70.1, and 13.38.0 with Livewire 3.8.11 (highest). Livewire 3.8.3 and this package allow Laravel 11.0, but Pest 3.8 and Testbench 9 need 11.44.2, so that is the oldest Laravel 11 release the suite runs on. Laravel 10 starts at 10.15, because Livewire 3.8.3 renders its scripts with `Stringable::isUrl()`, which earlier Laravel 10 releases do not have.
+Tested boundaries: Laravel 10.15.0, 11.44.2, 12.0.1, and 13.0.0 with Livewire 3.8.3 (lowest), and Laravel 10.50.5, 11.57.2, 12.75.0, and 13.45.0 with Livewire 3.8.12 (highest). Livewire 3.8.3 and this package allow Laravel 11.0, but Pest 3.8 and Testbench 9 need 11.44.2, so that is the oldest Laravel 11 release the suite runs on. Laravel 10 starts at 10.15, because Livewire 3.8.3 renders its scripts with `Stringable::isUrl()`, which earlier Laravel 10 releases do not have.
 
 The 1.x line supports Livewire 1, and the 2.x line Livewire 2; each has its own version of these docs.
 
