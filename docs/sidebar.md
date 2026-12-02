@@ -9,6 +9,7 @@
   - [Load Order](#load-order)
   - [Select2 Walkthrough](#select2)
   - [Diagnostics](#diagnostics)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [API Reference](#api-reference)
   - [Compatibility](#compatibility)
