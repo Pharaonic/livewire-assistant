@@ -7,7 +7,7 @@ Every combination below installs with Composer and passes PHPStan and the PHP su
 | 4.x | 4.3.4+ | 10.16+ | 8.1, 8.2, 8.3 | Chromium, Firefox |
 | 4.x | 4.3.4+ | 11 | 8.2, 8.3, 8.4 | Chromium, Firefox |
 | 4.x | 4.3.4+ | 12 | 8.2, 8.3, 8.4, 8.5 | Chromium, Firefox |
-| 4.x | 4.3.4+ | 13 | 8.3, 8.4, 8.5 | Chromium, Firefox |
+| 4.x | 4.3.4+ | 13 | 8.3, 8.4, 8.5, 8.6 | Chromium, Firefox |
 
 Tested boundaries: Laravel 10.16.0, 11.44.2, 12.0.1, and 13.0.0 with Livewire 4.3.4 (lowest), and Laravel 10.50.5, 11.57.2, 12.75.0, and 13.45.0 with Livewire 4.4.10 (highest). Livewire 4.3.4 and this package allow Laravel 11.0, but Pest 3.8 and Testbench 9 need 11.44.2, so that is the oldest Laravel 11 release the suite runs on. Laravel 10 starts at 10.16, because Livewire 4.3.4 registers its Blade precompiler with `prepareStringsForCompilationUsing()`, which earlier Laravel 10 releases do not have.
 
