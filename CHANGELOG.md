@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.2 - 2027-01-02
+
+### Fixed
+
+- The installation guide lists every package to allow so that Composer resolves a fresh Laravel 7 or 8 application with Livewire 1. Newer security advisories had made the earlier list incomplete.
+
 ## 1.0.1 - 2026-12-02
 
 ### Added
