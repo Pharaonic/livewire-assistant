@@ -24,10 +24,10 @@ If you accept the risk, allow those packages in your application's `composer.jso
 
 | Laravel | Packages to allow |
 | --- | --- |
-| 7 | `laravel/framework`, `league/commonmark`, `league/flysystem` |
-| 8 | `laravel/framework`, `league/flysystem` |
-| 9 on PHP 8.0 | `laravel/framework`, `symfony/http-foundation`, `symfony/mailer`, `symfony/mime`, `symfony/process`, `symfony/routing`, `symfony/yaml` |
-| 9 on PHP 8.1+ | `laravel/framework` |
+| 7 | `egulias/email-validator`, `laravel/framework`, `league/commonmark`, `league/flysystem`, `nesbot/carbon`, `vlucas/phpdotenv` |
+| 8 | `egulias/email-validator`, `laravel/framework`, `laravel/serializable-closure`, `league/flysystem`, `nesbot/carbon` |
+| 9 on PHP 8.0 | `egulias/email-validator`, `laravel/framework`, `laravel/serializable-closure`, `nesbot/carbon`, `symfony/error-handler`, `symfony/http-foundation`, `symfony/http-kernel`, `symfony/mailer`, `symfony/mime`, `symfony/process`, `symfony/routing`, `symfony/yaml` |
+| 9 on PHP 8.1+ | `laravel/framework`, `laravel/serializable-closure`, `nesbot/carbon` |
 | 10 | `laravel/framework`, `laravel/serializable-closure`, `nesbot/carbon` |
 
 For example, on Laravel 10:
