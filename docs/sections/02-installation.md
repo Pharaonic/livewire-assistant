@@ -23,7 +23,7 @@ Every Livewire 1 release, and every Laravel 7 and 8 release, has security adviso
 If you accept the risk, allow them in your application's `composer.json`. This list resolves a fresh Laravel 7.30+ or 8.75+ application with Livewire 1:
 
 ```bash title="Terminal" no-line-numbers
-composer config --json policy.advisories.ignore '{"livewire/livewire": "No fixed release within Livewire 1.", "laravel/framework": "No fixed release within this Laravel major.", "league/commonmark": "No fixed release within this Laravel major.", "league/flysystem": "No fixed release within this Laravel major."}'
+composer config --json policy.advisories.ignore '{"livewire/livewire": "No fixed release within Livewire 1.", "egulias/email-validator": "No fixed release within this Laravel major.", "laravel/framework": "No fixed release within this Laravel major.", "laravel/serializable-closure": "No fixed release within this Laravel major.", "league/commonmark": "No fixed release within this Laravel major.", "league/flysystem": "No fixed release within this Laravel major.", "nesbot/carbon": "No fixed release within this Laravel major.", "vlucas/phpdotenv": "No fixed release within this Laravel major."}'
 ```
 
 Read [Compatibility](#compatibility) before accepting the risk.
